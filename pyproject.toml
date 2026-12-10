@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p1"
+version = "3.1.0"
+description = "P1 deterministic neurosymbolic cognitive architecture release"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["source"]
+include = ["version2*", "version3*", "scalingstudy*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+python_files = ["test*.py"]
+pythonpath = ["source"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning"]
